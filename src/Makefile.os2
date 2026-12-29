@@ -1,0 +1,104 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtSvg -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+            -DPREFIX=\".\"
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Svg_dll -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = pdn.obj checkers.obj echeckers.obj rcheckers.obj capture.obj theme.obj field.obj toplevel.obj view.obj history.obj board.obj main.obj newgamedlg.obj humanplayer.obj computerplayer.obj moc_theme.obj moc_field.obj moc_toplevel.obj moc_view.obj moc_history.obj moc_board.obj moc_newgamedlg.obj moc_player.obj moc_humanplayer.obj moc_computerplayer.obj qrc_qcheckers.obj qrc_icons.obj
+
+qcheckers.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	$(QT)/bin/lrelease.exe -silent ../lang/qcheckers_de.ts -qm ../lang/qcheckers_de.qm
+	$(QT)/bin/lrelease.exe -silent ../lang/qcheckers_fr.ts -qm ../lang/qcheckers_fr.qm
+	$(QT)/bin/lrelease.exe -silent ../lang/qcheckers_ru.ts -qm ../lang/qcheckers_ru.qm
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+pdn.obj: pdn.cc 
+	g++ $(CXXFLAGS) -c -o $@ pdn.cc
+
+checkers.obj: checkers.cc 
+	g++ $(CXXFLAGS) -c -o $@ checkers.cc
+
+echeckers.obj: echeckers.cc 
+	g++ $(CXXFLAGS) -c -o $@ echeckers.cc
+
+rcheckers.obj: rcheckers.cc 
+	g++ $(CXXFLAGS) -c -o $@ rcheckers.cc
+
+capture.obj: capture.cc 
+	g++ $(CXXFLAGS) -c -o $@ capture.cc
+
+theme.obj: theme.cc 
+	g++ $(CXXFLAGS) -c -o $@ theme.cc
+
+field.obj: field.cc 
+	g++ $(CXXFLAGS) -c -o $@ field.cc
+
+toplevel.obj: toplevel.cc 
+	g++ $(CXXFLAGS) -c -o $@ toplevel.cc
+
+view.obj: view.cc 
+	g++ $(CXXFLAGS) -c -o $@ view.cc
+
+history.obj: history.cc 
+	g++ $(CXXFLAGS) -c -o $@ history.cc
+
+board.obj: board.cc 
+	g++ $(CXXFLAGS) -c -o $@ board.cc
+
+main.obj: main.cc 
+	g++ $(CXXFLAGS) -c -o $@ main.cc
+
+newgamedlg.obj: newgamedlg.cc 
+	g++ $(CXXFLAGS) -c -o $@ newgamedlg.cc
+
+humanplayer.obj: humanplayer.cc 
+	g++ $(CXXFLAGS) -c -o $@ humanplayer.cc
+
+computerplayer.obj: computerplayer.cc 
+	g++ $(CXXFLAGS) -c -o $@ computerplayer.cc
+
+moc_theme.cpp: theme.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_field.cpp: field.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_toplevel.cpp: toplevel.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_view.cpp: view.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_history.cpp: history.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_board.cpp: board.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_newgamedlg.cpp: newgamedlg.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_player.cpp: player.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_humanplayer.cpp: humanplayer.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_computerplayer.cpp: computerplayer.h
+	$(QT)/bin/moc.exe $< -o $@
+
+qrc_qcheckers.cpp: ../qcheckers.qrc qm
+	$(QT)/bin/rcc.exe -name qcheckers ../qcheckers.qrc -o $@
+
+qrc_icons.cpp: ../icons.qrc qm
+	$(QT)/bin/rcc.exe -name icons ../icons.qrc -o $@

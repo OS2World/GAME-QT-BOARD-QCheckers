@@ -20,6 +20,7 @@
  *   59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.             *
  ***************************************************************************/
 
+#include "os2keys.h"
 #include <QApplication>
 #include <QTranslator>
 #include <QLocale>
@@ -36,15 +37,18 @@
 int main(int argc, char *argv[])
 {
 	QApplication app(argc,argv);
+	new Os2Keys(&app);
 	QString current_lang = QLocale::system().name().split("_").front();
-	QString qt_lang_path = QLibraryInfo::location(QLibraryInfo::TranslationsPath);
+	QString qt_lang_path = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
 	//QString qcheckers_share_path = PREFIX"/share/qcheckers/lang";
-  QString lang_path = QStandardPaths::locate(QStandardPaths::DataLocation, "lang", QStandardPaths::LocateDirectory);
+  QString lang_path = QStandardPaths::locate(QStandardPaths::AppDataLocation, "lang", QStandardPaths::LocateDirectory);
+  if (lang_path.isEmpty())  // run from the program folder
+    lang_path = QCoreApplication::applicationDirPath() + "/lang";
 
 	qDebug()
-		<< "Your Locale:" << current_lang << endl
-		<< "QCheckers Translations path:" << lang_path << endl
-		<< "QT Translations path:" << qt_lang_path << endl;
+		<< "Your Locale:" << current_lang << Qt::endl
+		<< "QCheckers Translations path:" << lang_path << Qt::endl
+		<< "QT Translations path:" << qt_lang_path << Qt::endl;
 
   // Qt translations
   QTranslator qt_tr;

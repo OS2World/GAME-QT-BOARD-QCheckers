@@ -299,7 +299,7 @@ void myNewGameDlg::readSettings(QSettings* cfg)
 	m_player_one.white->setChecked(cfg->value(CFG_WHITE, false).toBool());
 
 	m_player_one.name->setText(cfg->value(CFG_PLAYER1,
-				getenv("USER")).toString());
+				QString::fromLocal8Bit(qgetenv("USER"))).toString());
 	m_cfg_player2 = cfg->value(CFG_PLAYER2, "Player2").toString();
 }
 

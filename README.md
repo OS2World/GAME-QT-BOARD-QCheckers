@@ -1,3 +1,16 @@
+# QCheckers for ArcaOS and OS/2 (Qt 6)
+
+Checkers (draughts) against the computer or another player.
+
+* Original: https://github.com/portnov/qcheckers, version 0.9.0.
+* Licence: GPL-2.0-or-later (COPYING).
+* **Alt+Enter** switches between full screen and window, **Ctrl+X** quits.
+* Needs the `qt6-qtbase`, `qt6-qtbase-gui`, `qt6-qtsvg` and `libcx` packages.
+* Build on ArcaOS with `compile.cmd` (needs `gcc-c++`, `make`, `qt6-qtbase-devel`, `qt6-qtsvg-devel`).
+* Tried only in an ArcaOS virtual machine.
+
+---
+
 QCheckers 0.9.0 README
 ======================
 
